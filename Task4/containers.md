@@ -45,7 +45,7 @@ Backend->>+Engine : POST /containers/create
 Engine-->>+Backend : 201 Created {Id}
 Backend->>+Engine : POST /containers/{Id}/start
 Engine-->>+Backend : 204 No Content
-Backend-->>+Frontend : 201 Created\nLocation: /v1/containers/{containerId}
+Backend-->>+Frontend : 201 Created Location: /v1/containers/{containerId}
 
 Frontend->>+Backend : GET /v1/containers/{containerId}/telemetry
 Backend-->>+Frontend : 200 OK (event stream)
