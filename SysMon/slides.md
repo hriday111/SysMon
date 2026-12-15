@@ -241,19 +241,14 @@ transition: slide-left
 
 # Containers — interface
 
-<span class="pitch-kicker">Screenshot placeholder 1 / 4</span>
+<span class="pitch-kicker">Visual Builder</span>
 
-Replace file:
-
-`public/screenshots/containers.svg`  
-→ `containers.png` (or keep SVG)
-
-Ideal shot: Visual Builder or container list with deploy form.
+Compose or form-based deploy — same path either way.
 
 ::right::
 
 <div class="shot-frame mt-8">
-  <img src="/screenshots/containers.svg" alt="Containers UI placeholder" />
+  <img src="/screenshots/containers.png" alt="Containers Visual Builder UI" />
 </div>
 
 ---
@@ -349,19 +344,14 @@ transition: slide-left
 
 # Compute Groups — interface
 
-<span class="pitch-kicker">Screenshot placeholder 2 / 4</span>
+<span class="pitch-kicker">Manage groups</span>
 
-Replace file:
-
-`public/screenshots/compute-groups.svg`  
-→ `compute-groups.png`
-
-Ideal shot: Manage Groups form — name, CPU, RAM, GPU — or group list.
+Name a profile once — CPU, RAM, GPU — then users only select it.
 
 ::right::
 
 <div class="shot-frame mt-8">
-  <img src="/screenshots/compute-groups.svg" alt="Compute Groups UI placeholder" />
+  <img src="/screenshots/compute-groups.png" alt="Compute Groups manage form UI" />
 </div>
 
 ---
@@ -442,19 +432,14 @@ transition: slide-left
 
 # Storage Groups — interface
 
-<span class="pitch-kicker">Screenshot placeholder 3 / 4</span>
+<span class="pitch-kicker">Manage groups</span>
 
-Replace file:
-
-`public/screenshots/storage-groups.svg`  
-→ `storage-groups.png`
-
-Ideal shot: Storage Groups panel — name, path, quota, usage bar.
+Approved paths and quotas — persistent data without “bind-mount anywhere.”
 
 ::right::
 
 <div class="shot-frame mt-8">
-  <img src="/screenshots/storage-groups.svg" alt="Storage Groups UI placeholder" />
+  <img src="/screenshots/storage-groups.png" alt="Storage Groups manage form UI" />
 </div>
 
 ---
@@ -587,19 +572,14 @@ transition: slide-left
 
 # LLMs — interface
 
-<span class="pitch-kicker">Screenshot placeholder 4 / 4</span>
+<span class="pitch-kicker">LLM console</span>
 
-Replace file:
-
-`public/screenshots/llms.svg`  
-→ `llms.png`
-
-Ideal shot: LLM console — HF repo field, context / GPU split / port, instance list.
+Spawn local models behind the same auth and Compute Group checks.
 
 ::right::
 
 <div class="shot-frame mt-8">
-  <img src="/screenshots/llms.svg" alt="LLM Console UI placeholder" />
+  <img src="/screenshots/llms.png" alt="LLM Console UI" />
 </div>
 
 ---

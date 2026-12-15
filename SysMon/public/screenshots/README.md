@@ -1,18 +1,12 @@
-# UI screenshot placeholders
+# UI screenshots
 
-Replace these four files with real UI captures (PNG or SVG). Keep the filenames **or** update the matching slides in `slides.md`.
+Exported from [SysMon-sample-interface](https://www.figma.com/design/X1j3cH7AqMIBh2edmLZ10b/SysMon-sample-interface) (1980×1080 PNG).
 
-| Placeholder | Module | Slide section |
+| File | Figma frame | Slide |
 | --- | --- | --- |
-| `containers.svg` | Containers (Piotr) | Screenshot placeholder 1 / 4 |
-| `compute-groups.svg` | Compute Groups (Kuba) | Screenshot placeholder 2 / 4 |
-| `storage-groups.svg` | Storage Groups (Igor) | Screenshot placeholder 3 / 4 |
-| `llms.svg` | LLMs (Hriday) | Screenshot placeholder 4 / 4 |
+| `containers.png` | Containers — Visual Builder | Containers — interface |
+| `compute-groups.png` | Compute groups — detailed view | Compute Groups — interface |
+| `storage-groups.png` | Storage groups — detailed view | Storage Groups — interface |
+| `llms.png` | LLM console — initial view | LLMs — interface |
 
-Suggested capture size: **1600×900** (or 16:9).
-
-If you save as PNG, change each slide’s `img src` from `.svg` to `.png`, e.g.:
-
-```md
-<img src="/screenshots/containers.png" alt="Containers UI" />
-```
+Note: the LLM console frame in Figma currently has an empty main panel (chrome only). Re-export when that screen is filled in.
