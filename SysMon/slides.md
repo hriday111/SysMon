@@ -572,14 +572,14 @@ transition: slide-left
 
 # LLMs — interface
 
-<span class="pitch-kicker">LLM console</span>
+<span class="pitch-kicker">Instance list</span>
 
 Spawn local models behind the same auth and Compute Group checks.
 
 ::right::
 
 <div class="shot-frame mt-8">
-  <img src="/screenshots/llms.png" alt="LLM Console UI" />
+  <img src="/screenshots/llms.png" alt="LLM Console instance list UI" />
 </div>
 
 ---
