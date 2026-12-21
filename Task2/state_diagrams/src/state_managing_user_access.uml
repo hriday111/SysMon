@@ -17,6 +17,9 @@ Instance --> Cancel: Cancel changes
 Confirm --> Cancel: Invalid changes detected
 Confirm --> End: Changes accepted
 
+End --> [*]
+Cancel --> [*]
+
 Initialized: A modification form has been created.
 
 Target: Allows for changes to the user's admin tier.
