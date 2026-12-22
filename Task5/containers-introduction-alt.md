@@ -1,0 +1,9 @@
+# An introduction to containerization in SysMon
+
+The first of the two overarching use cases for SysMon, containerization is a module with scope of use of extreme proportions. This means that the potential user base cannot be expected to fully understand all the details of container configuration within every application and, by extension, should instead be provided with a robust means of safe communication with the underlying systems which should also be as error-free as is realistic.
+
+The latter, in our case, is achieved by foregoing the creation of a custom engine entirely, making SysMon, in essence, a wrapper for Docker and/or Podman. The choice of these two software bundles is not a coincidence either - the former exposes a reliable and well-documented API that the latter supports under one of its operational schemata. This allows us to treat a container engine as if it were one more module of the application and fully rely on REST for intranet communication.
+
+It should be noted that SysMon is intended to possess several modules whose existence in the aformentioned wrapped software is only implicit - for instance, both compute and storage groups are simplified in form in the target engines and exist therein as resource constraints, not separate objects with per-user rules. This, and the need for input validation, require the existence of a proprietary backend with the ability to translate our schema to Docker's or Podman's own.
+
+As such, the backend, in the context of constrained container deployment, translates the limits outlined in the creation form to a file compliant with Compose, which is also accepted by both engines. Other notions, like container ownership and available images are likewise managed by the described module.
