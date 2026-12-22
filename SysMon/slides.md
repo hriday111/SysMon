@@ -4,7 +4,7 @@ title: SysMon
 info: |
   ## SysMon
   Private infrastructure with a cloud-console feel.
-  Homelab & SMB — containers, compute, storage, local LLMs.
+  Homelab & SMB - containers, compute, storage, local LLMs.
 class: text-center
 transition: slide-left
 mdc: true
@@ -22,7 +22,7 @@ fonts:
 
 <div class="pt-8 text-xl opacity-90">
   A control plane for private infrastructure.<br/>
-  Containers, resource groups, and local LLMs — on <b>your</b> hardware.
+  Containers, resource groups, and local LLMs - on <b>your</b> hardware.
 </div>
 
 <div class="pt-10 opacity-70 text-sm">
@@ -36,7 +36,7 @@ transition: fade-out
 
 # The problem
 
-Shared hosts need governance. Without it, one bad deploy — or one oversized model — can take down everything else.
+Shared hosts need governance. Without it, one bad deploy - or one oversized model - can take down everything else.
 
 <div class="pt-8 opacity-80">
   Homelabs and small teams already own the hardware.<br/>
@@ -93,7 +93,7 @@ transition: fade-out
 
 <div class="pt-6 opacity-85">
   Deploy containers. Assign compute & storage like a catalog.<br/>
-  Spawn local LLMs — only if they fit the rules.
+  Spawn local LLMs - only if they fit the rules.
 </div>
 
 <div class="pt-10 text-sm opacity-60">
@@ -115,7 +115,7 @@ transition: slide-left
 | Kubernetes ResourceQuotas    | Similar idea without requiring Kubernetes         |
 
 <div class="pt-6 opacity-75 text-sm">
-  We build on Docker, Podman, and Ollama — under one auth and policy model.
+  We build on Docker, Podman, and Ollama - under one auth and policy model.
 </div>
 
 ---
@@ -158,7 +158,7 @@ layout: section
 transition: slide-left
 ---
 
-# 01 — Containers
+# 01 - Containers
 
 <div class="opacity-70">Piotr</div>
 
@@ -166,16 +166,16 @@ transition: slide-left
 transition: slide-left
 ---
 
-# Containers — motivation
+# Containers - motivation
 
 SysMon is, at its core, a **wrapper** for **Docker** and **Podman**.
 
 <v-clicks>
 
 - Reliability inherited from battle-tested engines
-- REST APIs we call _for_ the user — no SSH ritual
+- REST APIs we call _for_ the user - no SSH ritual
 - GUI for newcomers; documented engine behavior for experts
-- **Any** compatible image — databases, PyTorch, your app
+- **Any** compatible image - databases, PyTorch, your app
 - Compose generation that already knows about Compute & Storage Groups
 
 </v-clicks>
@@ -184,7 +184,7 @@ SysMon is, at its core, a **wrapper** for **Docker** and **Podman**.
 transition: slide-left
 ---
 
-# Containers — who can use it
+# Containers - who can use it
 
 <div class="grid grid-cols-2 gap-8">
 <div>
@@ -202,7 +202,7 @@ Paste existing `docker-compose.yml` → migrate a whole stack
 
 ### Everyday ops
 
-Stop / delete from the UI — Backend talks to the engine
+Stop / delete from the UI - Backend talks to the engine
 
 ### After deploy
 
@@ -216,7 +216,7 @@ class: slide-title-sm
 transition: fade-out
 ---
 
-# Containers — deploy path
+# Containers - deploy path
 
 <div class="flow-pipe">
   <div class="flow-step"><b>Frontend</b>POST /v1/containers</div>
@@ -239,11 +239,11 @@ layout: two-cols
 transition: slide-left
 ---
 
-# Containers — interface
+# Containers - interface
 
 <span class="pitch-kicker">Visual Builder</span>
 
-Compose or form-based deploy — same path either way.
+Compose or form-based deploy - same path either way.
 
 ::right::
 
@@ -252,11 +252,19 @@ Compose or form-based deploy — same path either way.
 </div>
 
 ---
+layout: center
+class: shot-full-slide
+transition: fade
+---
+
+<img class="shot-full-img" src="/screenshots/containers.png" alt="Containers Visual Builder UI full screen" />
+
+---
 layout: section
 transition: slide-left
 ---
 
-# 02 — Compute Groups
+# 02 - Compute Groups
 
 <div class="opacity-70">Kuba</div>
 
@@ -264,15 +272,15 @@ transition: slide-left
 transition: slide-left
 ---
 
-# Compute Groups — motivation
+# Compute Groups - motivation
 
 **Problem:** On a shared host, a container can eat _everything_ unless someone remembers the flags.
 
-**Solution:** A **Compute Group** is a named profile — CPU cores, RAM, GPUs — defined by Tier 1/2. Users _select_ it; they don’t invent limits.
+**Solution:** A **Compute Group** is a named profile - CPU cores, RAM, GPUs - defined by Tier 1/2. Users _select_ it; they don’t invent limits.
 
 | Stakeholder | Win                                                   |
 | ----------- | ----------------------------------------------------- |
-| Tier 3      | Pick “Basic” — no cgroup literacy required            |
+| Tier 3      | Pick “Basic” - no cgroup literacy required            |
 | Tier 1/2    | Define once, assign via permissions, change centrally |
 | Org         | One runaway workload can’t starve the rest            |
 
@@ -280,7 +288,7 @@ transition: slide-left
 transition: slide-left
 ---
 
-# Compute Groups — vs the field
+# Compute Groups - vs the field
 
 | Tool            | Approach                     | SysMon angle                           |
 | --------------- | ---------------------------- | -------------------------------------- |
@@ -297,7 +305,7 @@ transition: slide-left
 transition: slide-left
 ---
 
-# Compute Groups — usage story
+# Compute Groups - usage story
 
 Example: university server, student PostgreSQL, group **Basic** = 2 cores / 4 GB / no GPU.
 
@@ -305,7 +313,7 @@ Example: university server, student PostgreSQL, group **Basic** = 2 cores / 4 GB
 
 1. **Admin** creates Basic, authorizes the student team
 2. **Student** deploys via Visual Builder, selects Basic → Compose gets `deploy.resources`
-3. **Oversized LLM** against Basic → refused with conflict — host stays healthy
+3. **Oversized LLM** against Basic → refused with conflict - host stays healthy
 4. Later admin raises limits centrally if the team grows
 
 </v-clicks>
@@ -319,7 +327,7 @@ class: slide-title-sm
 transition: fade-out
 ---
 
-# Compute Groups — one group, two consumers
+# Compute Groups - one group, two consumers
 
 <div class="diagram-fit">
 
@@ -342,11 +350,11 @@ layout: two-cols
 transition: slide-left
 ---
 
-# Compute Groups — interface
+# Compute Groups - interface
 
 <span class="pitch-kicker">Manage groups</span>
 
-Name a profile once — CPU, RAM, GPU — then users only select it.
+Name a profile once - CPU, RAM, GPU - then users only select it.
 
 ::right::
 
@@ -355,11 +363,19 @@ Name a profile once — CPU, RAM, GPU — then users only select it.
 </div>
 
 ---
+layout: center
+class: shot-full-slide
+transition: fade
+---
+
+<img class="shot-full-img" src="/screenshots/compute-groups.png" alt="Compute Groups UI full screen" />
+
+---
 layout: section
 transition: slide-left
 ---
 
-# 03 — Storage Groups
+# 03 - Storage Groups
 
 <div class="opacity-70">Igor</div>
 
@@ -367,7 +383,7 @@ transition: slide-left
 transition: slide-left
 ---
 
-# Storage Groups — motivation
+# Storage Groups - motivation
 
 **Problem:** Persistent data needs host paths. Free-for-all bind mounts + no quotas = one database fills the disk.
 
@@ -383,7 +399,7 @@ transition: slide-left
 transition: slide-left
 ---
 
-# Storage Groups — usage story
+# Storage Groups - usage story
 
 Demo group: **Student Projects** → `/srv/sysmon/student-projects` · **50 GB**.
 
@@ -392,7 +408,7 @@ Demo group: **Student Projects** → `/srv/sysmon/student-projects` · **50 GB**
 1. **Admin** creates the group, sets quota, authorizes the team
 2. **Student** deploys PostgreSQL, selects the group → data under the approved path
 3. **Quota nearly full** (48/50 GB) + new alloc needs 5 GB → deployment stopped before damage
-4. Admin raises quota or cleans up — user retries
+4. Admin raises quota or cleans up - user retries
 
 </v-clicks>
 
@@ -405,7 +421,7 @@ class: slide-title-sm
 transition: fade-out
 ---
 
-# Storage Groups — deploy validation
+# Storage Groups - deploy validation
 
 <div class="flow-pipe">
   <div class="flow-step"><b>Frontend</b>deploy + Storage Group</div>
@@ -416,7 +432,7 @@ transition: fade-out
 <div class="flow-alt">
   <div class="bad">
     <b style="color:#f87171">Rejected</b><br/>
-    error back to UI — nothing deployed
+    error back to UI - nothing deployed
   </div>
   <div class="good">
     <b style="color:#34d399">Approved</b><br/>
@@ -430,11 +446,11 @@ layout: two-cols
 transition: slide-left
 ---
 
-# Storage Groups — interface
+# Storage Groups - interface
 
 <span class="pitch-kicker">Manage groups</span>
 
-Approved paths and quotas — persistent data without “bind-mount anywhere.”
+Approved paths and quotas - persistent data without “bind-mount anywhere.”
 
 ::right::
 
@@ -443,11 +459,19 @@ Approved paths and quotas — persistent data without “bind-mount anywhere.”
 </div>
 
 ---
+layout: center
+class: shot-full-slide
+transition: fade
+---
+
+<img class="shot-full-img" src="/screenshots/storage-groups.png" alt="Storage Groups UI full screen" />
+
+---
 layout: section
 transition: slide-left
 ---
 
-# 04 — Local LLMs
+# 04 - Local LLMs
 
 <div class="opacity-70">Hriday</div>
 
@@ -467,7 +491,7 @@ transition: fade-out
 transition: slide-left
 ---
 
-# LLMs — motivation
+# LLMs - motivation
 
 Without SysMon, “run a local model” means:
 
@@ -484,7 +508,7 @@ Without SysMon, “run a local model” means:
 transition: slide-left
 ---
 
-# LLMs — vs the field
+# LLMs - vs the field
 
 | Tool                     | Strength           | Gap SysMon fills                                |
 | ------------------------ | ------------------ | ----------------------------------------------- |
@@ -501,14 +525,14 @@ transition: slide-left
 transition: slide-left
 ---
 
-# LLMs — anyone can use it
+# LLMs - anyone can use it
 
-| Persona                 | What they do                                                           |
-| ----------------------- | ---------------------------------------------------------------------- |
-| **Marta** (SMB, Tier 3) | Paste a small HF model → Spawn → private office assistant, no API keys |
-| **Alex + flatmates**    | Light vs GPU Full groups — roommates can’t kill Plex                   |
-| **Kasia** (student)     | Blocked on a huge model → learns by retrying smaller                   |
-| **Omar** (Tier 1)       | GPU split, fixed ports, A/B multiple instances                         |
+| Persona                  | What they do                                                           |
+| ------------------------ | ---------------------------------------------------------------------- |
+| **Hriday** (SMB, Tier 3) | Paste a small HF model → Spawn → private office assistant, no API keys |
+| **Kuba** (homelab)       | Light vs GPU Full groups - shared box stays healthy                    |
+| **Igor** (student)       | Blocked on a huge model → learns by retrying smaller                   |
+| **Piotr** (Tier 1)       | GPU split, fixed ports, A/B multiple instances                         |
 
 <div class="pt-4 opacity-75 text-sm" v-click>
   Same console for every tier; Compute Groups decide how much they can use.
@@ -519,7 +543,7 @@ class: slide-title-sm
 transition: fade-out
 ---
 
-# LLMs — spawn flow
+# LLMs - spawn flow
 
 <div class="diagram-fit compact">
 
@@ -539,7 +563,7 @@ flowchart LR
 </div>
 
 <div class="text-sm opacity-70 pt-1 text-center">
-  Fail closed: install · CG · port · start — never a fake success
+  Fail closed: install · CG · port · start - never a fake success
 </div>
 
 ---
@@ -547,7 +571,7 @@ class: slide-title-sm
 transition: slide-left
 ---
 
-# LLMs — where it sits
+# LLMs - where it sits
 
 <div class="diagram-fit">
 
@@ -562,7 +586,7 @@ flowchart LR
 </div>
 
 <div class="text-sm opacity-70 pt-1 text-center">
-  Frontend never talks to Ollama directly — Backend owns install, policy, lifecycle
+  Frontend never talks to Ollama directly - Backend owns install, policy, lifecycle
 </div>
 
 ---
@@ -570,7 +594,7 @@ layout: two-cols
 transition: slide-left
 ---
 
-# LLMs — interface
+# LLMs - interface
 
 <span class="pitch-kicker">Instance list</span>
 
@@ -583,11 +607,20 @@ Spawn local models behind the same auth and Compute Group checks.
 </div>
 
 ---
+layout: center
+class: shot-full-slide
+transition: fade
+---
+
+<img class="shot-full-img" src="/screenshots/llms.png" alt="LLM Console UI full screen" />
+
+---
 layout: section
 transition: slide-left
 ---
 
 # Putting it together
+
 
 ---
 transition: fade-out
@@ -600,8 +633,8 @@ University / SMB shared server.
 <v-clicks>
 
 1. Tier 1 creates **Basic Compute** (2 CPU / 4 GB) and **Student Projects** storage (50 GB)
-2. Student deploys **PostgreSQL** via Visual Builder — picks both groups
-3. Compose is generated with limits + approved mounts — engine runs it
+2. Student deploys **PostgreSQL** via Visual Builder - picks both groups
+3. Compose is generated with limits + approved mounts - engine runs it
 4. Same student tries a **large LLM** on Basic → **blocked**
 5. Smaller model fits → Ollama endpoint appears in the console
 
@@ -647,10 +680,10 @@ transition: fade-out
 
 <div class="pt-6 text-left inline-block">
 
-- **Containers** — Docker and Podman through a web UI
-- **Compute Groups** — named CPU / RAM / GPU profiles
-- **Storage Groups** — approved paths and quotas
-- **LLMs** — local inference under the same resource rules
+- **Containers** - Docker and Podman through a web UI
+- **Compute Groups** - named CPU / RAM / GPU profiles
+- **Storage Groups** - approved paths and quotas
+- **LLMs** - local inference under the same resource rules
 
 </div>
 

@@ -1,0 +1,106 @@
+# SysMon Storage Groups API (final specification)
+# Create and update fields are JSON bodies. The backend binds hostPath.
+
+/v1/storage-groups:
+  get:
+    summary: List Storage Groups visible to the caller.
+    security:
+      - BearerAuth: []
+    responses:
+      "200":
+        description: JSON array of storage groups, filtered by permission.
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '#/components/schemas/storage-group'
+      "401": { $ref: '#/components/responses/Unauthorized' }
+      "403": { $ref: '#/components/responses/Forbidden' }
+  post:
+    summary: Create a Storage Group and bind an approved host path.
+    security:
+      - BearerAuth: []
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [name, quotaBytes]
+            properties:
+              name: { type: string }
+              quotaBytes: { type: integer, minimum: 1 }
+    responses:
+      "201":
+        description: Storage Group created. Response includes hostPath.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/storage-group'
+      "401": { $ref: '#/components/responses/Unauthorized' }
+      "403": { $ref: '#/components/responses/Forbidden' }
+      "409":
+        description: Group name is already taken.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GeneralError'
+      "422": { $ref: '#/components/responses/Invalid' }
+
+/v1/storage-groups/{storageGroupId}:
+  patch:
+    summary: Change Storage Group name or quota.
+    security:
+      - BearerAuth: []
+    parameters:
+      - name: storageGroupId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              name: { type: string }
+              quotaBytes: { type: integer, minimum: 1 }
+    responses:
+      "200":
+        description: Updated Storage Group.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/storage-group'
+      "401": { $ref: '#/components/responses/Unauthorized' }
+      "403": { $ref: '#/components/responses/Forbidden' }
+      "404": { $ref: '#/components/responses/NotFound' }
+      "409":
+        description: Quota is below current usedBytes, or the new name is taken.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GeneralError'
+      "422": { $ref: '#/components/responses/Invalid' }
+  delete:
+    summary: Delete a Storage Group that is no longer in use.
+    security:
+      - BearerAuth: []
+    parameters:
+      - name: storageGroupId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    responses:
+      "204": { description: Storage Group deleted. }
+      "401": { $ref: '#/components/responses/Unauthorized' }
+      "403": { $ref: '#/components/responses/Forbidden' }
+      "404": { $ref: '#/components/responses/NotFound' }
+      "409":
+        description: Group still has assigned users or bound volumes.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GeneralError'

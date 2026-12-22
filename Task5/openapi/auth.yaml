@@ -1,0 +1,55 @@
+# SysMon Auth API (final specification)
+# Bearer token is issued after login. Every later call sends Authorization: Bearer <token>.
+
+/v1/auth/login:
+  post:
+    summary: Exchange credentials for a bearer token.
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [username, password]
+            properties:
+              username: { type: string }
+              password: { type: string }
+    responses:
+      "200":
+        description: Token issued.
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                token: { type: string }
+                userId: { type: string, format: uuid }
+                tier: { type: integer, enum: [1, 2, 3] }
+      "401":
+        description: Invalid credentials.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GeneralError'
+
+/v1/auth/validate:
+  get:
+    summary: Validate a bearer token and return identity.
+    security:
+      - BearerAuth: []
+    responses:
+      "200":
+        description: Token is valid.
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                userId: { type: string, format: uuid }
+                tier: { type: integer, enum: [1, 2, 3] }
+      "401":
+        description: Missing, invalid, or expired token.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GeneralError'

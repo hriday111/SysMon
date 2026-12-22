@@ -1,0 +1,158 @@
+# Shared schemas for the final specification.
+# Field names follow Task 3 drafts. Create and update bodies are JSON objects,
+# matching the sequence diagrams (the earlier YAML drafts placed some of these
+# fields in headers; the final contract uses application/json bodies).
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    user:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        username: { type: string }
+        tier: { type: integer, enum: [1, 2, 3] }
+        status: { type: string, enum: [ACTIVE, DISABLED] }
+        permissions:
+          type: array
+          items:
+            $ref: '#/components/schemas/permission'
+    permission:
+      type: object
+      properties:
+        id: { type: string, format: uuid, description: Action or resource permission identifier }
+        isAllowed: { type: boolean }
+        resourceType:
+          type: string
+          enum: [CONTAINER, COMPUTE_GROUP, STORAGE_GROUP, LLM]
+        resourceId: { type: string }
+        actions:
+          type: array
+          items:
+            type: string
+            enum: [SEE, USE, MODIFY, DELETE, CREATE]
+    compute-group:
+      type: object
+      properties:
+        computeGroupId: { type: string, format: uuid }
+        name: { type: string }
+        cpuCores: { type: integer, minimum: 1 }
+        ramBytes: { type: integer, minimum: 1 }
+        gpuCount: { type: integer, minimum: 0 }
+        status: { type: string, enum: [ACTIVE, INACTIVE] }
+        createdAt: { type: string, format: date }
+    storage-group:
+      type: object
+      properties:
+        storageGroupId: { type: string, format: uuid }
+        name: { type: string }
+        hostPath: { type: string }
+        quotaBytes: { type: integer }
+        usedBytes: { type: integer }
+        status: { type: string, enum: [ACTIVE, IN_USE] }
+        createdAt: { type: string, format: date }
+    container:
+      type: object
+      properties:
+        containerId: { type: string }
+        name: { type: string }
+        image: { type: string }
+        engine: { type: string, enum: [docker, podman] }
+        owner: { type: string }
+        computeGroupId: { type: string, format: uuid }
+        storageGroupId: { type: string, format: uuid }
+        status: { type: string, enum: [CREATED, RUNNING, EXITED, DRAFT, FAILED] }
+    container-create:
+      type: object
+      required: [engine]
+      properties:
+        name: { type: string }
+        image: { type: string }
+        engine: { type: string, enum: [docker, podman] }
+        computeGroupId: { type: string, format: uuid }
+        storageGroupId: { type: string, format: uuid }
+        volumes:
+          type: array
+          items:
+            type: object
+            properties:
+              containerPath: { type: string }
+              relativePath: { type: string }
+        composeYaml:
+          type: string
+          description: Used by the advanced Compose path instead of Visual Builder fields.
+    llm:
+      type: object
+      properties:
+        llmId: { type: string }
+        name: { type: string }
+        modelRepo: { type: string }
+        contextLength: { type: integer }
+        gpuLayers: { type: integer }
+        port: { type: integer }
+        computeGroupId: { type: string, format: uuid }
+        endpoint: { type: string }
+        status: { type: string, enum: [STARTING, RUNNING, STOPPED, FAILED] }
+    llm-create:
+      type: object
+      required: [modelRepo, computeGroupId, port]
+      properties:
+        name: { type: string }
+        modelRepo: { type: string, description: HuggingFace repository reference }
+        contextLength: { type: integer, default: 8192 }
+        gpuLayers: { type: integer, description: Layers offloaded to GPU, analogous to Ollama ngl }
+        port: { type: integer }
+        computeGroupId: { type: string, format: uuid }
+    telemetry-event:
+      type: object
+      properties:
+        timestamp: { type: string, format: date-time }
+        cpuPercent: { type: number }
+        memoryBytes: { type: integer }
+        diskBytes: { type: integer }
+    GeneralError:
+      type: object
+      properties:
+        code: { type: integer }
+        message: { type: string }
+        details: { type: object }
+    DataInvalidError:
+      type: object
+      properties:
+        code: { type: integer }
+        field: { type: string }
+        message: { type: string }
+  responses:
+    Unauthorized:
+      description: Token missing, invalid or expired.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/GeneralError'
+    Forbidden:
+      description: Caller lacks the required tier or permission.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/GeneralError'
+    NotFound:
+      description: Resource does not exist.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/GeneralError'
+    Invalid:
+      description: Request body failed validation.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/DataInvalidError'
+    EngineDown:
+      description: Container engine did not answer.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/GeneralError'

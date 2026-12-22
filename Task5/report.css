@@ -1,0 +1,100 @@
+body {
+  font-family: "Liberation Serif", "Noto Serif", serif;
+  font-size: 10.6pt;
+  line-height: 1.34;
+  color: #111;
+}
+
+h1, h2, h3, h4 {
+  font-family: "Liberation Sans", "Noto Sans", sans-serif;
+  color: #111;
+  page-break-after: avoid;
+}
+
+h1 { font-size: 20pt; margin-top: 0; }
+h2 {
+  font-size: 15pt;
+  border-bottom: 1.5px solid #222;
+  padding-bottom: 3px;
+  margin-top: 0.8em;
+}
+h3 { font-size: 12.5pt; }
+h4 { font-size: 11.5pt; }
+
+p, li { orphans: 3; widows: 3; }
+p { text-align: justify; hyphens: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9.4pt;
+  margin: 8px 0 12px;
+}
+th, td {
+  border: 1px solid #333;
+  padding: 4px 6px;
+  vertical-align: top;
+  text-align: left;
+}
+th {
+  background: #e6e6e6;
+  font-family: "Liberation Sans", sans-serif;
+}
+
+code, pre {
+  font-family: "Liberation Mono", monospace;
+  font-size: 8.6pt;
+}
+pre {
+  background: #f3f3f3;
+  border: 1px solid #bbb;
+  padding: 7px 8px;
+  white-space: pre-wrap;
+  page-break-inside: avoid;
+}
+
+img { max-width: 100%; height: auto; }
+
+figure {
+  margin: 6px 0 8px;
+  page-break-inside: avoid;
+}
+figure img {
+  display: block;
+  margin: 0 auto;
+  border: 1px solid #444;
+}
+figcaption {
+  font-size: 9.4pt;
+  margin-top: 4px;
+  font-style: italic;
+}
+
+figure.shot img { max-height: 72mm; width: auto; max-width: 100%; }
+figure.wide img { max-height: 78mm; width: auto; max-width: 100%; }
+figure.fit img { max-height: 148mm; width: auto; max-width: 100%; }
+figure.tall img { max-height: 214mm; width: auto; max-width: 100%; }
+figure.diagram img { filter: grayscale(100%) contrast(1.18); }
+
+.pair {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  page-break-inside: avoid;
+  margin: 6px 0 8px;
+}
+.pair figure { flex: 1; margin: 0; min-width: 0; }
+.pair img { max-height: 84mm; width: auto; max-width: 100%; }
+.pair.seq img { max-height: 112mm; }
+.pair.tallseq img { max-height: 208mm; width: auto; max-width: 100%; }
+.pair.tallseq figcaption { font-size: 8.7pt; }
+
+.chapter { page-break-before: auto; }
+h2 { page-break-before: auto; }
+.note {
+  border-left: 3px solid #222;
+  padding: 4px 8px;
+  margin: 8px 0;
+  background: #f6f6f6;
+}
+.cover-meta { margin-bottom: 10px; }

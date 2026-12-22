@@ -1,0 +1,144 @@
+# SysMon LLM API (final specification)
+
+/v1/llms:
+  get:
+    summary: List LLM instances visible to the caller.
+    security:
+      - BearerAuth: []
+    responses:
+      "200":
+        description: JSON array of LLM instances.
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '#/components/schemas/llm'
+      "401": { $ref: '#/components/responses/Unauthorized' }
+      "403": { $ref: '#/components/responses/Forbidden' }
+  post:
+    summary: Ensure Ollama, validate against a Compute Group, pull the model, and start a server.
+    security:
+      - BearerAuth: []
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/llm-create'
+    responses:
+      "201":
+        description: Server listening.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/llm'
+      "401": { $ref: '#/components/responses/Unauthorized' }
+      "403": { $ref: '#/components/responses/Forbidden' }
+      "404": { $ref: '#/components/responses/NotFound' }
+      "409":
+        description: Model exceeds Compute Group limits, or port is already in use.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GeneralError'
+      "422": { $ref: '#/components/responses/Invalid' }
+      "502":
+        description: Model pull or server start failed against Ollama.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GeneralError'
+      "503":
+        description: Ollama install failed.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GeneralError'
+
+/v1/llms/{llmId}:
+  get:
+    summary: Get one LLM instance.
+    security:
+      - BearerAuth: []
+    parameters:
+      - name: llmId
+        in: path
+        required: true
+        schema: { type: string }
+    responses:
+      "200":
+        description: Instance record.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/llm'
+      "401": { $ref: '#/components/responses/Unauthorized' }
+      "403": { $ref: '#/components/responses/Forbidden' }
+      "404": { $ref: '#/components/responses/NotFound' }
+
+/v1/llms/{llmId}/stop:
+  post:
+    summary: Stop a running LLM server.
+    security:
+      - BearerAuth: []
+    parameters:
+      - name: llmId
+        in: path
+        required: true
+        schema: { type: string }
+    responses:
+      "200":
+        description: Instance stopped.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/llm'
+      "401": { $ref: '#/components/responses/Unauthorized' }
+      "403": { $ref: '#/components/responses/Forbidden' }
+      "404": { $ref: '#/components/responses/NotFound' }
+      "409":
+        description: Instance is not running.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GeneralError'
+      "502":
+        description: Ollama did not stop the server.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GeneralError'
+
+/v1/llms/{llmId}/restart:
+  post:
+    summary: Restart an LLM server with the same model, port and runtime parameters.
+    security:
+      - BearerAuth: []
+    parameters:
+      - name: llmId
+        in: path
+        required: true
+        schema: { type: string }
+    responses:
+      "200":
+        description: Instance running again.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/llm'
+      "401": { $ref: '#/components/responses/Unauthorized' }
+      "403": { $ref: '#/components/responses/Forbidden' }
+      "404": { $ref: '#/components/responses/NotFound' }
+      "409":
+        description: Instance cannot be restarted from its current state.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GeneralError'
+      "502":
+        description: Ollama restart failed.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GeneralError'

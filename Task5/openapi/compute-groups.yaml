@@ -1,0 +1,110 @@
+# SysMon Compute Groups API (final specification)
+# Create and update fields are JSON bodies.
+
+/v1/compute-groups:
+  get:
+    summary: List Compute Groups visible to the caller.
+    security:
+      - BearerAuth: []
+    responses:
+      "200":
+        description: JSON array of compute groups, filtered by permission.
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '#/components/schemas/compute-group'
+      "401": { $ref: '#/components/responses/Unauthorized' }
+      "403": { $ref: '#/components/responses/Forbidden' }
+  post:
+    summary: Create a Compute Group after checking host hardware.
+    security:
+      - BearerAuth: []
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [name, cpuCores, ramBytes, gpuCount]
+            properties:
+              name: { type: string }
+              cpuCores: { type: integer, minimum: 1 }
+              ramBytes: { type: integer, minimum: 1 }
+              gpuCount: { type: integer, minimum: 0 }
+    responses:
+      "201":
+        description: Compute Group created.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/compute-group'
+      "401": { $ref: '#/components/responses/Unauthorized' }
+      "403": { $ref: '#/components/responses/Forbidden' }
+      "409":
+        description: Group name is already taken.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GeneralError'
+      "422": { $ref: '#/components/responses/Invalid' }
+
+/v1/compute-groups/{computeGroupId}:
+  patch:
+    summary: Change Compute Group limits.
+    security:
+      - BearerAuth: []
+    parameters:
+      - name: computeGroupId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              name: { type: string }
+              cpuCores: { type: integer, minimum: 1 }
+              ramBytes: { type: integer, minimum: 1 }
+              gpuCount: { type: integer, minimum: 0 }
+    responses:
+      "200":
+        description: Updated Compute Group.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/compute-group'
+      "401": { $ref: '#/components/responses/Unauthorized' }
+      "403": { $ref: '#/components/responses/Forbidden' }
+      "404": { $ref: '#/components/responses/NotFound' }
+      "409":
+        description: New name is already taken.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GeneralError'
+      "422": { $ref: '#/components/responses/Invalid' }
+  delete:
+    summary: Delete a Compute Group that is no longer assigned or deployed.
+    security:
+      - BearerAuth: []
+    parameters:
+      - name: computeGroupId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    responses:
+      "204": { description: Compute Group deleted. }
+      "401": { $ref: '#/components/responses/Unauthorized' }
+      "403": { $ref: '#/components/responses/Forbidden' }
+      "404": { $ref: '#/components/responses/NotFound' }
+      "409":
+        description: Group still has assigned users or running deployments.
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GeneralError'
